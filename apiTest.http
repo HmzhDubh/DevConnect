@@ -1,0 +1,147 @@
+# Create a new user
+POST http://localhost:3000/api/users
+Content-Type: application/json
+
+{
+  "name": "hmzh dubh",
+  "email":  "hmzh@gmail.com", 
+  "password": "123456"
+}
+###
+# Authenticate user and get token
+POST http://localhost:3000/api/auth
+Content-Type: application/json
+
+{
+    "email":  "djdsf@gmail.com",
+    "password": "123456"
+}
+
+###
+# Get authenticated user details
+GET http://localhost:3000/api/auth
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+
+###
+# Get current user's profile
+GET http://localhost:3000/api/profile/me
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+###
+# Create or update user profile
+POST http://localhost:3000/api/profile
+Content-Type: application/json
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+
+{
+    "status": "Developer",
+    "skills": "HTML,CSS,JavaScript,React",
+    "company": "Tech Corp",
+    "website": "https://techcorp.com",
+    "location": "New York, NY",
+    "bio": "Passionate developer with 5 years of experience.",
+    "githubusername": "techdev",
+    "twitter": "https://twitter.com/techdev",
+    "linkedin": "https://linkedin.com/in/techdev"
+    
+}
+###
+# Get all profiles
+GET http://localhost:3000/api/profile
+
+###
+# get profile by user ID
+GET http://localhost:3000/api/profile/user/68fefe46a39a755d2c0d4daf
+
+###
+# Delete user, profile & posts
+DELETE http://localhost:3000/api/profile
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZTcxYmY4YjcyZWQzNzRlNjVmNDFlIn0sImlhdCI6MTc2MTUwNTcyNywiZXhwIjoxNzYxODY1NzI3fQ.ppUAI9FVvrHncLNJgBvhkw-ve10nEz3MiZM57AnrSRA
+
+###
+# update user experience
+PUT http://localhost:3000/api/profile/experience
+Content-Type: application/json
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+
+{
+    "title": "frontend Developer",
+    "company": "Tech Corp",
+    "location": "New York, NY",
+    "from": "2020-01-01",
+    "to": "2023-01-01",
+    "current": false,
+    "description": "Worked on various full-stack projects."
+}
+###
+# delete experience from profile
+DELETE http://localhost:3000/api/profile/experience/68ff0667518fd0a0505f8c6e
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+
+###
+# add education to profile
+PUT http://localhost:3000/api/profile/education
+Content-Type: application/json  
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+
+{
+    "school": "State University",
+    "degree": "Bachelor's in Computer Science",
+    "fieldofstudy": "Computer Science",
+    "from": "2016-08-01",
+    "to": "2020-05-01",
+    "current": false,
+    "description": "Studied various computer science topics."
+}
+
+###
+# delete education from profile
+DELETE http://localhost:3000/api/profile/education/68ff08ad1dd7151120f28909
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+
+###
+# get user repos from github
+GET http://localhost:3000/api/profile/github/HmzhDubh
+
+###
+POST http://localhost:3000/api/posts
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+Content-Type: application/json
+
+{
+    "text": "This is my second post!"
+}
+###
+# get all posts
+GET http://localhost:3000/api/posts
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+###
+# get post by ID
+GET http://localhost:3000/api/posts/68ff1aae813f4e4889b3e348
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+###
+# delete post by ID
+DELETE http://localhost:3000/api/posts/68ff191197df777d6a35bb8d
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZjA1ZWE1MThmZDBhMDUwNWY4YzYxIn0sImlhdCI6MTc2MTU0MzY1OCwiZXhwIjoxNzYxOTAzNjU4fQ.7k9lwW-_dOSYkQ_JU9Wj8V4q5_5zWSv809ommvYmijk
+###
+# like a post
+PUT http://localhost:3000/api/posts/like/68ff1aae813f4e4889b3e348
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZTAxYTk2NTU2NmFlODU2NDk2MzdlIn0sImlhdCI6MTc2MTU0OTU3MywiZXhwIjoxNzYxOTA5NTczfQ.hPkgRfaXG-LUPoJiZnzHqXrlUunznl5PMqtbBf5X-2o
+
+###
+# unlike a post
+PUT http://localhost:3000/api/posts/unlike/68ff1aae813f4e4889b3e348
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZTAxYTk2NTU2NmFlODU2NDk2MzdlIn0sImlhdCI6MTc2MTU0OTU3MywiZXhwIjoxNzYxOTA5NTczfQ.hPkgRfaXG-LUPoJiZnzHqXrlUunznl5PMqtbBf5X-2o
+
+### add comment to a post
+POST http://localhost:3000/api/posts/comment/68ff1aae813f4e4889b3e348
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZTAxYTk2NTU2NmFlODU2NDk2MzdlIn0sImlhdCI6MTc2MTU0OTU3MywiZXhwIjoxNzYxOTA5NTczfQ.hPkgRfaXG-LUPoJiZnzHqXrlUunznl5PMqtbBf5X-2o
+Content-Type: application/json
+
+{
+    "text": "Great post! Thanks for sharing."
+}
+
+
+### delete comment from a post
+DELETE http://localhost:3000/api/posts/comment/68ff1aae813f4e4889b3e348/68ff21d5b88559b536d6751d
+x-auth-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhmZTAxYTk2NTU2NmFlODU2NDk2MzdlIn0sImlhdCI6MTc2MTU0OTU3MywiZXhwIjoxNzYxOTA5NTczfQ.hPkgRfaXG-LUPoJiZnzHqXrlUunznl5PMqtbBf5X-2o
