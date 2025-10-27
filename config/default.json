@@ -1,4 +1,0 @@
-{
-    "MongoUri": "mongodb+srv://hamzahelald_db_user:Nn1GTuNp0ox8snhN@cluster0.zmtjrf8.mongodb.net",
-    "jwtSecret": "mySecretToken"
-}
